@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#081226">
+<title>TechMaster AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:dark;--bg:#081226;--bg2:#0d1b36;--card:#10213f;--line:#1f3358;--ink:#eef3f8;--mute:#9fb0c9;--or:#ff7a1a;--or2:#ffb066;--cy:#49c6ff;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;
+--c1:#ff7a1a;--c2:#49c6ff;--c3:#e8c37a;--c4:#8392ad}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f6fa;--bg2:#e7edf5;--card:#ffffff;--line:#cfdae8;--ink:#0a1530;--mute:#4f5f7a;--or:#e8620a;--or2:#c2540c;--cy:#0a7fc0;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.disp{font-family:Unbounded,Manrope,sans-serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,110px) 0}
+.alt{background:var(--bg2)}
+
+
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 18px Unbounded,sans-serif;white-space:nowrap}
+.brand svg{width:38px;height:38px;flex:none}
+.brand em{font-style:normal;color:var(--or)}
+.links{display:flex;gap:22px;margin-left:auto;font-weight:600;font-size:15px}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+@media(max-width:860px){.links{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;border:0;background:var(--or);color:#fff;font:700 16px Manrope,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -10px var(--or)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{min-height:42px;padding:0 18px;font-size:15px;margin-left:auto}
+@media(min-width:861px){.btn.sm{margin-left:0}}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+
+
+.hero{position:relative;overflow:hidden;padding:clamp(40px,6vw,80px) 0 clamp(40px,5vw,64px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 80% 40%,color-mix(in srgb,var(--or) 22%,transparent),transparent 70%),radial-gradient(40% 50% at 10% 90%,color-mix(in srgb,var(--cy) 14%,transparent),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--or2);font-size:15px;margin-bottom:18px}
+.kicker i{width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 0 0 var(--or);animation:ping 2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px transparent}}
+.hero h1{font-size:clamp(34px,5vw,58px)}
+.hero h1 span{color:var(--or)}
+.hero p.lead{font-size:clamp(17px,1.6vw,19px);color:var(--mute);max-width:56ch;margin:20px 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:36px;max-width:560px}
+.stats div{border-top:2px solid var(--or);padding-top:10px}
+.stats b{display:block;font:600 clamp(24px,3vw,32px) Unbounded,sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+.scheme{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.scheme svg{width:100%;height:100%;overflow:visible}
+.flow{stroke-dasharray:6 10;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-32}}
+.spin{transform-origin:280px 280px;animation:spin 30s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-origin:280px 280px;animation:pulse 3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+
+
+.ticker{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;padding:16px 0}
+.track{display:flex;gap:48px;width:max-content;animation:tick 40s linear infinite;font:600 18px Unbounded,sans-serif;color:var(--mute)}
+.track span{display:flex;align-items:center;gap:48px;white-space:nowrap}
+.track span::after{content:"";width:10px;height:10px;background:var(--or);transform:rotate(45deg)}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px 40px;margin-bottom:40px}
+.sh .num{color:var(--or);font-weight:700;font-size:15px;display:block;margin-bottom:12px}
+.sh h2{font-size:clamp(28px,3.6vw,44px);max-width:20ch}
+.sh p{color:var(--mute);max-width:46ch;margin:0}
+.prob{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+@media(max-width:860px){.prob{grid-template-columns:minmax(0,1fr)}}
+.prob .quote{font:500 clamp(20px,2.2vw,26px)/1.4 Manrope,sans-serif}
+.prob .quote b{color:var(--or)}
+.pains{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.pains li{display:flex;gap:14px;align-items:center;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.pains li small{margin-left:auto;font-size:13px;color:var(--bad);white-space:nowrap;font-weight:700}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;transition:transform .25s,border-color .25s}
+.card:hover{transform:translateY(-4px);border-color:var(--or)}
+.card svg{width:44px;height:44px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.chip{display:inline-block;margin-top:14px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.chip.plan{background:color-mix(in srgb,var(--cy) 16%,transparent);color:var(--cy)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;counter-reset:s}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{list-style:none;position:relative;padding:24px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--or);color:#fff;font:600 18px Unbounded,sans-serif;margin-bottom:16px}
+.steps h3{font-size:17px;margin-bottom:6px}.steps p{margin:0;color:var(--mute);font-size:15px}
+.steps .ai{border-color:var(--or);box-shadow:0 0 0 1px var(--or) inset}
+
+
+.demo{border:1px solid var(--line);border-radius:24px;background:var(--card);overflow:hidden}
+.tabs{display:flex;gap:4px;padding:8px;background:var(--bg2);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{all:unset;cursor:pointer;padding:12px 18px;border-radius:12px;font-weight:700;color:var(--mute);white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--or);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--or)}
+.aistat{margin-left:auto;align-self:center;font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--card);white-space:nowrap;color:var(--mute)}
+.aistat.on{color:var(--ok)}
+.pane{padding:clamp(18px,3vw,32px)}
+.dgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;align-items:start}
+@media(max-width:940px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.st{display:flex;align-items:center;gap:10px;font-size:18px;margin-bottom:14px}
+.st b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--or);color:#fff;font-size:14px;flex:none}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 5px;color:var(--mute)}
+select,input,textarea{width:100%;font:inherit;font-size:16px;padding:10px 12px;min-height:46px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}
+@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+.chk{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:15px;color:var(--ink)}.chk input{width:20px;min-height:20px;accent-color:var(--or)}
+details{margin-top:14px;font-size:14px}summary{cursor:pointer;color:var(--or2);font-weight:600;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:10px}
+.empty{color:var(--mute);border:1px dashed var(--line);border-radius:14px;padding:36px 20px;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+@media(max-width:600px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{font:600 clamp(20px,2.4vw,26px) Unbounded,sans-serif;white-space:nowrap}
+.bar{display:flex;height:42px;border-radius:10px;overflow:hidden;margin:6px 0 8px;background:var(--bg)}
+.bar div{flex-grow:0;transition:flex-grow .9s cubic-bezier(.2,.8,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.flags{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:6px}
+.flags li{padding:9px 12px;border-radius:10px;background:var(--bg);font-size:14px;border-left:4px solid var(--ok)}
+.flags li.w{border-color:var(--warn)}.flags li.b{border-color:var(--bad)}
+.aibox{margin-top:20px;border-radius:16px;padding:20px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(120deg,var(--or),var(--cy)) border-box;border:2px solid transparent}
+.aibox h3{font-size:15px;margin:14px 0 6px;color:var(--or2)}.aibox h3:first-child{margin-top:0}
+.aibox ul{margin:4px 0;padding-left:20px}.aibox p{margin:6px 0}
+.aih{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.aih small{color:var(--mute);font-size:13px}
+.typing::after{content:"▍";color:var(--or);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.report{white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;max-height:420px;overflow:auto}
+.hide{display:none!important}
+
+
+.faq{display:grid;gap:10px;max-width:880px}
+.faq details{margin:0;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:0 20px}
+.faq summary{font:600 17px Manrope,sans-serif;color:var(--ink);padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";color:var(--or);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin:0 0 18px;color:var(--mute);font-size:16px}
+.final{text-align:center;padding:clamp(48px,7vw,90px) 20px;border-radius:28px;background:radial-gradient(70% 120% at 50% 0%,color-mix(in srgb,var(--or) 30%,transparent),transparent 70%),var(--bg2);border:1px solid var(--line)}
+.final h2{font-size:clamp(26px,3.6vw,42px);margin-bottom:14px}
+.final p{color:var(--mute);margin:0 auto 26px;max-width:52ch}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffb066"/><stop offset="1" stop-color="#ff5a00"/></linearGradient>
+  <symbol id="logo" viewBox="0 0 64 64">
+   <path d="M32 3 57 17.5v29L32 61 7 46.5v-29Z" fill="url(#lg)"/>
+   <path d="M32 9.5 51.5 20.8v22.4L32 54.5 12.5 43.2V20.8Z" fill="#081226"/>
+   <path d="M19 22h26v6H35v18h-6V28H19Z" fill="#eef3f8"/>
+   <circle cx="45" cy="44" r="4.2" fill="url(#lg)"/>
+   <path d="M35 40 45 44" stroke="#ff7a1a" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+ </defs>
+</svg>
+
+<nav class="nav">
+ <div class="wrap">
+  <a class="brand" href="#top" aria-label="TechMaster AI — наверх"><svg><use href="#logo"/></svg>TechMaster <em>AI</em></a>
+  <div class="links"><a href="#problem">Проблема</a><a href="#features">Возможности</a><a href="#how">Как работает</a><a href="#demo">Демо</a><a href="#faq">Вопросы</a></div>
+  <a class="btn sm" href="#demo">Запустить демо</a>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="kicker"><i></i>ИИ-ассистент инженера-технолога</div>
+   <h1>Рецептура, контроль и отчёт — <span>за минуты</span>, а не за смену</h1>
+   <p class="lead">TechMaster AI объединяет в одной системе задачи технолога на производстве строительных материалов: расчёт пропорций сырья, проверку параметров, поиск причин дефектов, экономию материалов и подготовку отчётов.</p>
+   <div class="cta"><a class="btn" href="#demo">Попробовать расчёт ↗</a><a class="btn ghost" href="#how">Как это работает</a></div>
+   <div class="stats">
+    <div><b data-count="6">0</b><span>задач технолога в одной системе</span></div>
+    <div><b data-count="4">0</b><span>шага от данных до отчёта</span></div>
+    <div><b>М200–400</b><span>марки бетона в прототипе</span></div>
+   </div>
+  </div>
+  <div class="scheme" aria-label="Схема: сырьё поступает в ИИ-ядро, на выходе отчёт">
+   <svg viewBox="0 0 560 560">
+    <g class="spin" opacity=".5"><circle cx="280" cy="280" r="200" fill="none" stroke="var(--line)" stroke-width="1.5" stroke-dasharray="2 10"/></g>
+    <circle cx="280" cy="280" r="140" fill="none" stroke="var(--line)"/>
+    <g fill="none" stroke-width="2.5" stroke-linecap="round">
+     <path class="flow" d="M110 110 Q190 170 236 238" stroke="var(--c1)"/>
+     <path class="flow" d="M450 110 Q370 170 324 238" stroke="var(--c2)"/>
+     <path class="flow" d="M110 400 Q180 340 236 314" stroke="var(--c3)"/>
+     <path class="flow" d="M450 400 Q380 340 324 314" stroke="var(--c4)"/>
+     <path class="flow" d="M280 350 L280 452" stroke="var(--or)" stroke-width="3.5"/>
+    </g>
+    <g font-family="Manrope,sans-serif" font-weight="700" font-size="17" text-anchor="middle">
+     <g><rect x="40" y="70" width="140" height="48" rx="24" fill="var(--card)" stroke="var(--c1)"/><text x="110" y="100" fill="var(--ink)">Цемент</text></g>
+     <g><rect x="380" y="70" width="140" height="48" rx="24" fill="var(--card)" stroke="var(--c2)"/><text x="450" y="100" fill="var(--ink)">Вода</text></g>
+     <g><rect x="40" y="378" width="140" height="48" rx="24" fill="var(--card)" stroke="var(--c3)"/><text x="110" y="408" fill="var(--ink)">Песок</text></g>
+     <g><rect x="380" y="378" width="140" height="48" rx="24" fill="var(--card)" stroke="var(--c4)"/><text x="450" y="408" fill="var(--ink)">Щебень</text></g>
+     <g><rect x="170" y="452" width="220" height="56" rx="16" fill="var(--or)"/><text x="280" y="487" fill="#fff" font-size="18">Отчёт технолога</text></g>
+    </g>
+    <g class="pulse">
+     <circle cx="280" cy="280" r="96" fill="var(--or)" opacity=".12"/>
+     <use href="#logo" x="210" y="210" width="140" height="140"/>
+    </g>
+   </svg>
+  </div>
+ </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="band" id="problem">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="num">01 / Проблема</span><h2>Технолог тратит смену на рутину</h2></div><p>Часть задач до сих пор выполняется вручную: в тетради, в Excel, по памяти. Это долго и повышает риск ошибки.</p></div>
+  <div class="prob">
+   <p class="quote rv">Одна ошибка в пропорциях или в поправке на влажность песка — и вся партия бетона <b>не набирает прочность</b>. Её приходится списывать или усиливать конструкцию.</p>
+   <ul class="pains rv">
+    <li>Расчёт пропорций сырья и компонентов<small>вручную</small></li>
+    <li>Контроль технологических параметров<small>вручную</small></li>
+    <li>Проверка качества готовой продукции<small>долго</small></li>
+    <li>Выявление причин дефектов<small>по опыту</small></li>
+    <li>Сокращение расхода материалов<small>нет данных</small></li>
+    <li>Подготовка технологических отчётов<small>вручную</small></li>
+   </ul>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="features">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="num">02 / Возможности</span><h2>Шесть задач — одна система</h2></div><p>ИИ берёт на себя анализ и выводы, инженер принимает решение.</p></div>
+  <div class="cards" id="cards"></div>
+ </div>
+</section>
+
+<section class="band" id="how">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="num">03 / Как работает</span><h2>От исходных данных к отчёту</h2></div><p>Основной сценарий прототипа — расчёт рецептуры бетона с проверкой ИИ.</p></div>
+  <ol class="steps" style="padding:0;margin:0">
+   <li class="rv"><h3>Ввод данных</h3><p>Марка бетона, цемент, заполнители, влажность сырья, условия эксплуатации, объём партии.</p></li>
+   <li class="rv"><h3>Расчёт состава</h3><p>Метод абсолютных объёмов: В/Ц, расход цемента, воды, песка и щебня с поправкой на влажность.</p></li>
+   <li class="rv ai"><h3>Анализ ИИ</h3><p>ИИ проверяет параметры, называет вероятные дефекты и считает экономию в кг и тенге.</p></li>
+   <li class="rv"><h3>Отчёт</h3><p>Готовый технологический отчёт на партию — скопировать и передать в цех.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band alt" id="demo">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="num">04 / Демо</span><h2>Попробуйте прямо сейчас</h2></div><p>Данные уже заполнены примером: бетон М300, партия 12 м³. Нажмите кнопку расчёта.</p></div>
+  <div class="demo rv">
+   <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="mix">Расчёт рецептуры</button>
+    <button role="tab" aria-selected="false" data-tab="def">Диагностика дефектов</button>
+    <span class="aistat" id="aistat">Подключаю ИИ…</span>
+   </div>
+
+   <div class="pane" id="p-mix">
+    <div class="dgrid">
+     <form id="f">
+      <h3 class="st"><b>1</b>Исходные данные</h3>
+      <div class="row2">
+       <div><label for="mark">Марка бетона</label>
+        <select id="mark"><option value="200">М200 (B15)</option><option value="250">М250 (B20)</option><option value="300" selected>М300 (B22,5)</option><option value="350">М350 (B25)</option><option value="400">М400 (B30)</option></select></div>
+       <div><label for="vol">Объём партии, м³</label><input id="vol" type="number" min="0.1" step="0.1" value="12"></div>
+      </div>
+      <label for="cem">Цемент</label>
+      <select id="cem"><option value="32.5">ЦЕМ II/А-Ш 32,5Б</option><option value="42.5" selected>ЦЕМ I 42,5Н</option><option value="52.5">ЦЕМ I 52,5Н</option></select>
+      <div class="row2">
+       <div><label for="stone">Крупный заполнитель</label>
+        <select id="stone"><option value="c20" selected>Щебень гранитный 5–20</option><option value="c10">Щебень 5–10</option><option value="c40">Щебень 20–40</option><option value="g20">Гравий 5–20</option></select></div>
+       <div><label for="sand">Песок</label>
+        <select id="sand"><option value="m" selected>Средний (Мк 2,0–2,5)</option><option value="f">Мелкий (Мк 1,5–2,0)</option><option value="c">Крупный (Мк &gt; 2,5)</option></select></div>
+      </div>
+      <div class="row2">
+       <div><label for="wp">Влажность песка, %</label><input id="wp" type="number" min="0" max="15" step="0.5" value="5"></div>
+       <div><label for="ws">Влажность щебня, %</label><input id="ws" type="number" min="0" max="5" step="0.5" value="1"></div>
+      </div>
+      <div class="row2">
+       <div><label for="slump">Подвижность</label>
+        <select id="slump"><option value="0">П1 (1–4 см)</option><option value="1" selected>П2 (5–9 см)</option><option value="2">П3 (10–15 см)</option></select></div>
+       <div><label for="exp">Условия эксплуатации</label>
+        <select id="exp"><option value="in">В помещении</option><option value="out" selected>Снаружи, замораживание</option><option value="gw">Фундамент, грунтовые воды</option></select></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="plast"> Добавить пластификатор С-3 (0,7% от цемента)</label>
+      <details><summary>Цены на сырьё (примерные, можно изменить)</summary>
+       <div class="row2">
+        <div><label for="pc">Цемент, ₸/кг</label><input id="pc" type="number" value="42"></div>
+        <div><label for="pp">Песок, ₸/кг</label><input id="pp" type="number" value="4"></div>
+        <div><label for="pg">Щебень, ₸/кг</label><input id="pg" type="number" value="7"></div>
+        <div><label for="pa">Пластификатор, ₸/кг</label><input id="pa" type="number" value="600"></div>
+       </div>
+      </details>
+      <button class="btn" id="go" type="submit" style="margin-top:20px;width:100%">Рассчитать и проверить с ИИ</button>
+     </form>
+
+     <div>
+      <h3 class="st"><b>2</b>Рецептура на 1 м³</h3>
+      <div class="empty" id="empty">Здесь появится состав смеси, проверка по нормам и заключение ИИ.</div>
+      <div id="out" class="hide">
+       <div class="kpis" id="kpis"></div>
+       <div class="bar" id="bar" role="img" aria-label="Состав 1 м³ по массе"><div style="background:var(--c1)"></div><div style="background:var(--c2)"></div><div style="background:var(--c3)"></div><div style="background:var(--c4)"></div></div>
+       <div class="legend"><span><i style="background:var(--c1)"></i>Цемент</span><span><i style="background:var(--c2)"></i>Вода</span><span><i style="background:var(--c3)"></i>Песок</span><span><i style="background:var(--c4)"></i>Щебень</span></div>
+       <div class="scroll"><table id="tbl"></table></div>
+       <ul class="flags" id="flags"></ul>
+      </div>
+      <div class="aibox hide" id="aibox">
+       <div class="aih"><h3 class="st" style="margin:0"><b>3</b>Заключение ИИ-технолога</h3><small id="aimode"></small></div>
+       <div id="aitext"></div>
+      </div>
+     </div>
+    </div>
+    <div class="hide" id="repcard" style="margin-top:28px">
+     <h3 class="st"><b>4</b>Технологический отчёт</h3>
+     <div class="report" id="rep"></div>
+     <button class="btn ghost" id="copy" type="button" style="margin-top:14px">Скопировать отчёт</button>
+     <span class="note" id="copied"></span>
+    </div>
+   </div>
+
+   <div class="pane hide" id="p-def">
+    <div class="dgrid">
+     <form id="fd">
+      <h3 class="st"><b>1</b>Опишите дефект</h3>
+      <label for="dprod">Продукция</label>
+      <select id="dprod"><option>Бетон / ЖБИ</option><option>Тротуарная плитка</option><option>Кирпич керамический</option><option>Газоблок</option><option>Сухая смесь</option></select>
+      <label for="dtext">Что видно на изделии и когда появилось</label>
+      <textarea id="dtext" rows="6">Через 3 дня после заливки на поверхности плиты перекрытия появились мелкие трещины в виде сетки. Заливали в жару +32 °C, плиту не укрывали.</textarea>
+      <button class="btn" type="submit" id="dgo" style="margin-top:20px;width:100%">Найти причины с ИИ</button>
+     </form>
+     <div>
+      <h3 class="st"><b>2</b>Причины и решения</h3>
+      <div class="empty" id="dempty">ИИ определит вероятные причины, способ проверки и меры по исправлению.</div>
+      <div id="dout" class="aibox hide" style="margin-top:0"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="faq">
+ <div class="wrap">
+  <div class="sh rv"><div><span class="num">05 / Вопросы</span><h2>Частые вопросы</h2></div></div>
+  <div class="faq rv">
+   <details><summary>Что именно делает ИИ?</summary><p>Расчёт состава выполняется по инженерной методике, а ИИ анализирует результат: проверяет соответствие марке и условиям эксплуатации, предсказывает риски дефектов, предлагает способы сократить расход сырья и пишет заключение для отчёта. Во вкладке «Диагностика» ИИ по описанию дефекта находит причины и меры.</p></details>
+   <details><summary>По какой методике считается рецептура?</summary><p>Используется метод абсолютных объёмов (Баженов–Скрамтаев) для тяжёлого бетона: В/Ц по формуле Боломея–Скрамтаева, водопотребность по подвижности и крупности заполнителя, поправка на влажность песка и щебня.</p></details>
+   <details><summary>Можно ли использовать результат на производстве?</summary><p>Это учебный прототип. Рецептура служит отправной точкой: на производстве её обязательно подтверждают пробным замесом и испытанием образцов на 7 и 28 сутки.</p></details>
+   <details><summary>Что будет дальше?</summary><p>Подключение данных лаборатории, расчёт кирпича, газоблока и сухих смесей, контроль качества по фото, журнал партий и выгрузка отчётов в PDF.</p></details>
+  </div>
+  <div class="final rv" style="margin-top:56px">
+   <h2>Меньше рутины — больше точности</h2>
+   <p>Посмотрите, как ИИ проверяет рецептуру и готовит отчёт за пару минут.</p>
+   <a class="btn" href="#demo">Запустить демо ↗</a>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <a class="brand" href="#top"><svg><use href="#logo"/></svg>TechMaster <em>AI</em></a>
+  <span>Учебный проект · 2026 · Прототип</span>
+  <a href="#top">Наверх ↑</a>
+ </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=(x,d=0)=>Number(x).toLocaleString('ru-RU',{maximumFractionDigits:d,minimumFractionDigits:d});
+let aiOn=false;
+async function askAI(kind,payload){const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,payload})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.text)throw new Error(j.error||'ai');return j.text;}
+
+// ticker
+const words=['Расчёт рецептуры','Контроль параметров','Причины дефектов','Экономия сырья','Технологические отчёты','TechMaster AI'];
+$('track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
+
+// feature cards
+const ic={
+ calc:'<rect x="8" y="6" width="28" height="32" rx="5" fill="none" stroke="var(--or)" stroke-width="2.5"/><rect x="13" y="11" width="18" height="7" rx="2" fill="var(--or)"/><circle cx="16" cy="25" r="2" fill="var(--ink)"/><circle cx="22" cy="25" r="2" fill="var(--ink)"/><circle cx="28" cy="25" r="2" fill="var(--ink)"/><circle cx="16" cy="32" r="2" fill="var(--ink)"/><circle cx="22" cy="32" r="2" fill="var(--ink)"/><circle cx="28" cy="32" r="2" fill="var(--or)"/>',
+ gauge:'<path d="M8 32a14 14 0 1 1 28 0" fill="none" stroke="var(--or)" stroke-width="2.5" stroke-linecap="round"/><path d="M22 32l8-10" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="32" r="3" fill="var(--ink)"/>',
+ check:'<path d="M22 5l14 6v10c0 9-6 15-14 18C14 36 8 30 8 21V11z" fill="none" stroke="var(--or)" stroke-width="2.5"/><path d="M15 21l5 5 9-10" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>',
+ crack:'<rect x="6" y="8" width="32" height="28" rx="4" fill="none" stroke="var(--or)" stroke-width="2.5"/><path d="M18 8l-3 9 7 4-4 8 3 7" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>',
+ eco:'<path d="M10 34c0-14 10-24 26-26-1 16-11 26-24 26" fill="none" stroke="var(--or)" stroke-width="2.5"/><path d="M10 34l14-14" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>',
+ doc:'<path d="M11 5h15l8 8v26H11z" fill="none" stroke="var(--or)" stroke-width="2.5" stroke-linejoin="round"/><path d="M16 20h13M16 26h13M16 32h8" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>'};
+const feats=[['calc','Расчёт пропорций','Состав смеси на 1 м³ и на партию с поправкой на влажность сырья.',1],['gauge','Контроль параметров','Проверка В/Ц, расхода цемента и доли песка по нормам для условий эксплуатации.',1],['crack','Причины дефектов','ИИ по описанию дефекта называет вероятные причины и меры.',1],['eco','Экономия материалов','Расчёт эффекта пластификатора и экономии цемента в кг и тенге.',1],['doc','Технологические отчёты','Готовый отчёт на партию с заключением ИИ — копируется в один клик.',1],['check','Проверка качества','Оценка продукции по результатам испытаний и фото образцов.',0]];
+$('cards').innerHTML=feats.map(f=>`<article class="card rv"><svg viewBox="0 0 44 44">${ic[f[0]]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><span class="chip${f[3]?'':' plan'}">${f[3]?'Работает в прототипе':'В планах'}</span></article>`).join('');
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count;let i=0;const step=()=>{el.textContent=++i;if(i<t)setTimeout(step,140)};setTimeout(step,400);});
+
+// AI
+const stat=$('aistat');
+const setStat=on=>{stat.textContent=on?'● ИИ подключён':'Автономный режим';stat.classList.toggle('on',on);};
+fetch('/api/status').then(r=>r.json()).then(j=>{aiOn=!!j.ai;setStat(aiOn);}).catch(()=>setStat(false));
+
+function md(t){
+  const lines=esc(t).split('\n');let h='',inl=false;
+  for(let l of lines){
+    l=l.replace(/[*][*](.+?)[*][*]/g,'<strong>$1</strong>');
+    if(/^#{1,4}\s/.test(l)){if(inl){h+='</ul>';inl=false}h+='<h3>'+l.replace(/^#+\s/,'')+'</h3>';}
+    else if(/^\s*[-•*]\s/.test(l)){if(!inl){h+='<ul>';inl=true}h+='<li>'+l.replace(/^\s*[-•*]\s/,'')+'</li>';}
+    else if(l.trim()){if(inl){h+='</ul>';inl=false}h+='<p>'+l+'</p>';}
+  }
+  return h+(inl?'</ul>':'');
+}
+async function typeOut(el,text){
+  el.classList.add('typing');
+  for(let i=0;i<=text.length;i+=6){el.innerHTML=md(text.slice(0,i));await new Promise(r=>setTimeout(r,12));}
+  el.innerHTML=md(text);el.classList.remove('typing');
+}
+
+// tabs
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('p-mix').classList.toggle('hide',b.dataset.tab!=='mix');$('p-def').classList.toggle('hide',b.dataset.tab!=='def');
+}));
+
+// calculation: absolute volumes
+const WT={10:[200,210,220],20:[185,195,205],40:[170,180,190]};
+const EXP={in:{w:.65,t:'в помещении'},out:{w:.55,t:'снаружи, с замораживанием (F150)'},gw:{w:.50,t:'фундамент, контакт с грунтовыми водами (W6)'}};
+const CEM={'32.5':'ЦЕМ II/А-Ш 32,5Б','42.5':'ЦЕМ I 42,5Н','52.5':'ЦЕМ I 52,5Н'};
+function calc(){
+  const v=k=>parseFloat($(k).value)||0;
+  const M=+$('mark').value,Rc=+$('cem').value,st=$('stone').value,D=+st.slice(1),gravel=st[0]==='g';
+  const sl=+$('slump').value,ex=EXP[$('exp').value],pl=$('plast').checked,wp=v('wp')/100,ws=v('ws')/100,V=Math.max(v('vol'),.1);
+  const Rb=M*0.0981,A=gravel?.55:.6;
+  let CW=Rb/(A*Rc)+.5;if(CW>2.5)CW=Rb/(.4*Rc)-.5;
+  let WC=1/CW,limited=false;if(WC>ex.w){WC=ex.w;limited=true;}
+  const sandT=$('sand').value;
+  const W0=WT[D][sl]+(sandT==='f'?10:sandT==='c'?-5:0)-(gravel?10:0);
+  const W=pl?Math.round(W0*.88):W0;
+  let C=W/WC;const Cmin=C<240;if(Cmin)C=240;
+  const rhoC=3.1,rhoG=2.65,rhoGb=1.45,rhoS=2.63,vv=1-rhoGb/rhoG;
+  const alpha=C<300?1.34:C<400?1.4:1.46;
+  const G=1000/(alpha*vv/rhoGb+1/rhoG);
+  const S=(1000-(C/rhoC+W+G/rhoG))*rhoS;
+  const add=pl?C*.007:0,r=S/(S+G);
+  const Sw=S*(1+wp),Gw=G*(1+ws),Ww=W-S*wp-G*ws;
+  const price={c:v('pc'),s:v('pp'),g:v('pg'),a:v('pa')};
+  const cost=C*price.c+S*price.s+G*price.g+add*price.a;
+  const Calt=Math.max(240,Math.round(W0*.88)/WC);
+  const flags=[];
+  flags.push(limited?['w',`В/Ц по прочности ${fmt(1/CW,2)} больше допустимого ${fmt(ex.w,2)} для условий «${ex.t}» — принято ${fmt(WC,2)}, расход цемента увеличен.`]:['o',`В/Ц ${fmt(WC,2)} не превышает норму ${fmt(ex.w,2)} для условий «${ex.t}».`]);
+  if(Cmin)flags.push(['w','Расход цемента поднят до минимума 240 кг/м³ для армированного бетона.']);
+  flags.push(C>450?['b',`Высокий расход цемента ${fmt(C)} кг/м³: риск усадочных трещин и перерасхода.`]:['o',`Расход цемента ${fmt(C)} кг/м³ — в рабочем диапазоне.`]);
+  flags.push(r<.3||r>.47?['w',`Доля песка r = ${fmt(r,2)} вне диапазона 0,30–0,47.`]:['o',`Доля песка r = ${fmt(r,2)} в норме (0,30–0,47).`]);
+  if(wp>.07)flags.push(['w',`Влажность песка ${fmt(wp*100,1)}% высокая: контролируйте её перед каждым замесом.`]);
+  return {M,Rc,cem:CEM[$('cem').value],stone:$('stone').selectedOptions[0].text,sand:$('sand').selectedOptions[0].text,slump:$('slump').selectedOptions[0].text,exp:ex.t,pl,V,wp,ws,CW,WC,W,W0,C,S,G,add,r,Sw,Gw,Ww,cost,price,Calt,dens:C+W+S+G+add,flags};
+}
+
+function render(d){
+  $('empty').classList.add('hide');$('out').classList.remove('hide');
+  $('kpis').innerHTML=[['В/Ц',fmt(d.WC,2)],['Цемент, кг',fmt(d.C)],['Плотность, кг/м³',fmt(d.dens)],['Цена 1 м³, ₸',fmt(d.cost)]].map(k=>`<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join('');
+  const segs=$('bar').children,vals=[d.C,d.W,d.S,d.G];
+  [...segs].forEach(s=>s.style.flexGrow=0);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>[...segs].forEach((s,i)=>s.style.flexGrow=Math.round(vals[i]))));
+  const rows=[['Цемент '+d.cem,d.C,d.C,d.C*d.V,0],['Вода, л',d.W,d.Ww,d.Ww*d.V,0],['Песок',d.S,d.Sw,d.Sw*d.V,0],['Щебень / гравий',d.G,d.Gw,d.Gw*d.V,0]];
+  if(d.pl)rows.push(['Пластификатор С-3',d.add,d.add,d.add*d.V,1]);
+  $('tbl').innerHTML=`<tr><th>Компонент</th><th class="n">Сухие, кг</th><th class="n">С влажностью</th><th class="n">На ${fmt(d.V,1)} м³</th></tr>`+
+    rows.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${fmt(r[1],r[4])}</td><td class="n">${fmt(r[2],r[4])}</td><td class="n">${fmt(r[3]/1000,2)} т</td></tr>`).join('');
+  $('flags').innerHTML=d.flags.map(f=>`<li class="${f[0]}">${esc(f[1])}</li>`).join('');
+}
+
+function fallbackAI(d){
+  const save=Math.max(0,d.C-d.Calt),money=save*d.price.c-d.Calt*.007*d.price.a;
+  return `## Проверка параметров
+- В/Ц = ${fmt(d.WC,2)}: ${d.WC<=0.55?'обеспечивает морозостойкость и водонепроницаемость':'достаточно для эксплуатации '+d.exp}.
+- Расход цемента ${fmt(d.C)} кг/м³ соответствует марке М${d.M} при цементе ${d.cem}.
+- Доля песка ${fmt(d.r,2)} — смесь будет ${d.r<.35?'жёстче, следите за удобоукладываемостью':'связной и удобоукладываемой'}.
+## Риски дефектов
+- Влажность песка ${fmt(d.wp*100,1)}%: без поправки в смесь попадут лишние ${fmt(d.S*d.wp)} л воды, прочность снизится примерно на 10–15%.
+- ${d.C>400?'Повышенный расход цемента — риск усадочных трещин, нужен влажный уход 7 суток.':'В жару (выше +25 °C) укрывайте бетон и увлажняйте 3–7 суток, иначе возможны сетчатые трещины.'}
+## Как сократить расход
+- ${d.pl?'Пластификатор уже снижает воду на 12% и экономит цемент.':`Пластификатор С-3 (0,7%) снизит воду на 12% и сэкономит около ${fmt(save)} кг цемента на 1 м³ — примерно ${fmt(money*d.V)} ₸ на партию ${fmt(d.V,1)} м³.`}
+- Взвешивайте песок с поправкой на влажность перед каждой сменой.
+## Вывод
+Рецептура пригодна для бетона М${d.M}. Рекомендуется пробный замес и испытание кубов на 7 и 28 сутки.`;
+}
+
+function report(d,ai){
+  const L=[`ТЕХНОЛОГИЧЕСКИЙ ОТЧЁТ — TechMaster AI`,`Дата: ${new Date().toLocaleString('ru-RU')}`,``,`Продукция: бетон М${d.M}, объём партии ${fmt(d.V,1)} м³`,`Цемент: ${d.cem}`,`Заполнители: ${d.stone}; песок ${d.sand}`,`Подвижность: ${d.slump}; условия: ${d.exp}`,``,
+  `РЕЦЕПТУРА НА 1 м³ (с учётом влажности)`,`  Цемент ........ ${fmt(d.C)} кг`,`  Вода .......... ${fmt(d.Ww)} л`,`  Песок ......... ${fmt(d.Sw)} кг`,`  Щебень ........ ${fmt(d.Gw)} кг`];
+  if(d.pl)L.push(`  Пластификатор . ${fmt(d.add,1)} кг`);
+  L.push(`  В/Ц = ${fmt(d.WC,2)}; плотность ${fmt(d.dens)} кг/м³; стоимость ${fmt(d.cost)} ₸/м³`,``,`НА ПАРТИЮ ${fmt(d.V,1)} м³: цемент ${fmt(d.C*d.V/1000,2)} т, песок ${fmt(d.Sw*d.V/1000,2)} т, щебень ${fmt(d.Gw*d.V/1000,2)} т, вода ${fmt(d.Ww*d.V/1000,2)} м³`,``,`ПРОВЕРКА`,...d.flags.map(f=>`  ${f[0]==='o'?'✓':'!'} ${f[1]}`),``,`ЗАКЛЮЧЕНИЕ ИИ`,ai.replace(/[*][*]/g,'').replace(/^#+\s?/gm,'— '));
+  return L.join('\n');
+}
+
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d=calc();render(d);
+  const tx=$('aitext'),btn=$('go');
+  $('aibox').classList.remove('hide');btn.disabled=true;btn.textContent='ИИ анализирует…';
+  tx.innerHTML='<p class="typing">ИИ-технолог проверяет рецептуру</p>';
+  let ai='';
+  if(aiOn){
+    $('aimode').textContent='ИИ: Google Gemini';
+    const data={марка:'М'+d.M,цемент:d.cem,активность_МПа:d.Rc,щебень:d.stone,песок:d.sand,подвижность:d.slump,условия:d.exp,пластификатор:d.pl,объём_партии_м3:d.V,влажность_песка_проц:d.wp*100,влажность_щебня_проц:d.ws*100,ВЦ:+d.WC.toFixed(2),на_1м3_кг:{цемент:Math.round(d.C),вода:Math.round(d.W),песок:Math.round(d.S),щебень:Math.round(d.G),пластификатор:+d.add.toFixed(1)},с_учётом_влажности:{вода:Math.round(d.Ww),песок:Math.round(d.Sw),щебень:Math.round(d.Gw)},доля_песка:+d.r.toFixed(2),цены_тенге_за_кг:d.price,стоимость_1м3:Math.round(d.cost),замечания_расчёта:d.flags.map(f=>f[1])};
+    try{ai=await askAI('mix',data);}catch(err){ai=fallbackAI(d);$('aimode').textContent='встроенный модуль';}
+  }else{$('aimode').textContent='встроенный модуль';ai=fallbackAI(d);}
+  await typeOut(tx,ai);
+  tx.innerHTML=md(ai);
+  $('rep').textContent=report(d,ai);$('repcard').classList.remove('hide');
+  btn.disabled=false;btn.textContent='Пересчитать';
+});
+
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('rep').textContent);$('copied').textContent=' Скопировано ✓';}
+  catch{$('copied').textContent=' Выделите текст отчёта и скопируйте вручную';}
+});
+
+function fallbackDef(t){
+  const s=t.toLowerCase();
+  if(/трещин|сетк/.test(s))return `## Вероятные причины
+- **Пластическая усадка**: быстрое испарение воды в жару или на ветру без укрытия.
+- Избыток воды затворения (высокое В/Ц) или избыток цемента.
+## Как проверить
+- Сравните фактическое В/Ц замеса с рецептурой, проверьте журнал ухода за бетоном.
+## Что сделать сейчас
+- Волосяные трещины затереть цементным молочком, прочность проверить склерометром.
+## Как предотвратить
+- Укрывать плёнкой сразу после заглаживания, увлажнять 7 суток.
+- В жару бетонировать утром или вечером, применять замедлитель схватывания.`;
+  if(/раковин|пор|пустот/.test(s))return `## Вероятные причины
+- **Недостаточное вибрирование**, жёсткая смесь.
+## Что сделать
+- Увеличить время вибрации, повысить подвижность пластификатором.`;
+  if(/высол|бел/.test(s))return `## Вероятные причины
+- **Высолы**: вынос солей водой из цемента или заполнителя.
+## Что сделать
+- Снизить В/Ц, применить гидрофобизатор, очистить поверхность.`;
+  return `## Нужно больше данных
+- Опишите вид дефекта (трещины, раковины, высолы, сколы), когда он появился и условия твердения.`;
+}
+$('fd').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const p=$('dprod').value,t=$('dtext').value.trim(),o=$('dout'),b=$('dgo');
+  if(!t)return;
+  $('dempty').classList.add('hide');o.classList.remove('hide');b.disabled=true;b.textContent='ИИ анализирует…';
+  o.innerHTML='<p class="typing">ИИ ищет причины</p>';let ai='';
+  if(aiOn){try{ai=await askAI('def',{product:p,text:t});}catch{ai=fallbackDef(t);}}
+  else ai=fallbackDef(t);
+  await typeOut(o,ai);
+  o.innerHTML=md(ai);b.disabled=false;b.textContent='Найти причины с ИИ';
+});
+}
+</script>
+</body>
+</html>
